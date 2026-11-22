@@ -26,13 +26,13 @@ button{width:100%; padding:12px; border:none; border-radius:6px; font-size:16px;
 .fact .total{font-size:22px; font-weight:bold; color:#c0392b; margin-top:10px; border-bottom:none;}
 
 table{width:100%; border-collapse:collapse; margin-top:8px; font-size:11px;}
-th,td{padding:7px 4px; text-align:center; border-bottom:1px solid #eee;}
-th{background:#1a5c44; color:#fff; font-size:12px;}
+th,td{padding:7px 3px; text-align:center; border-bottom:1px solid #eee;}
+th{background:#1a5c44; color:#fff;}
 .sum{background:#fff3cd; border:2px solid #ffc107; border-radius:6px; padding:10px; margin-top:10px; text-align:center; font-size:16px; font-weight:bold; color:#856404;}
 .search-res{background:#e3f2fd; border-radius:6px; padding:10px; margin-top:8px; display:none;}
 .search-res.show{display:block;}
 .open-sec{background:#fff9e6; border-left:4px solid #f39c12; padding:10px; margin-bottom:8px; border-radius:4px;}
-.open-item{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #ddd; gap:6px; flex-wrap:wrap;}
+.open-item{display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px dashed #ddd; gap:5px; flex-wrap:wrap;}
 .s-btn{width:auto; padding:5px 8px; font-size:12px;}
 .txt-box{background:#f8f9fa; border:1px solid #ddd; border-radius:6px; padding:10px; margin-top:8px; font-size:11px; white-space:pre-wrap; display:none;}
 .txt-box.show{display:block;}
@@ -54,14 +54,14 @@ th{background:#1a5c44; color:#fff; font-size:12px;}
 <h1 style="text-align:center; color:#fff; margin:10px 0;">🎱 سنوکر کلپ سرک نو</h1>
 
 <div class="box">
-<h2>🔍 جستجوی نام مشتری</h2>
-<input type="text" id="srch" placeholder="نام مشتری را بنویسید..." oninput="doSrch()">
+<h2>🔍 جستجوی ټیبل</h2>
+<input type="text" id="srch" placeholder="نام ټیبل را بنویسید..." oninput="doSrch()">
 <div class="search-res" id="srchRes"></div>
 </div>
 
 <div class="box">
 <h2>▶️ شروع بازی</h2>
-<select id="cTable">
+<select id="cName">
 <option value="">انتخاب ټیبل...</option>
 <option value="Tebal 1">Tebal 1</option>
 <option value="Tebal 2">Tebal 2</option>
@@ -90,6 +90,7 @@ th{background:#1a5c44; color:#fff; font-size:12px;}
 <button class="red" onclick="confirmClearAll()">🗑️ پاک کردن همه معاملات</button>
 </div>
 
+<!-- پایین صفحه: پشتیبان و اطلاعات -->
 <div class="footer-box">
 <h2 style="color:#fff; margin-bottom:12px; border-bottom:1px solid #444; padding-bottom:8px;">💾 پشتیبان‌گیری و اطلاعات</h2>
 <button class="purple" onclick="saveFile()">📥 دانلود فایل پشتیبان</button>
@@ -103,13 +104,13 @@ th{background:#1a5c44; color:#fff; font-size:12px;}
 <div class="fact" onclick="event.stopPropagation()">
 <h3>🧾 فاکتور</h3>
 <p><strong>تاریخ:</strong> <span id="fDate"></span></p>
-<p><strong>ټیبل:</strong> <span id="fTable"></span></p>
-<p><strong>نام مشتری:</strong> <span id="fName"></span></p>
+<p><strong>ټیبل:</strong> <span id="fName"></span></p>
+<p><strong>نام مشتری:</strong> <span id="fCustomer">—</span></p>
 <p><strong>شروع:</strong> <span id="fStart"></span></p>
 <p><strong>ختم:</strong> <span id="fEnd"></span></p>
 <p><strong>مدت:</strong> <span id="fDur"></span></p>
 <p class="total">💰 مبلغ: <span id="fCost"></span> افغانی</p>
-<button class="green" onclick="closeFact()">✓ بستن</button>
+<button class="green" onclick="closeFact()">✓ تایید و بستن</button>
 </div>
 </div>
 
@@ -117,8 +118,8 @@ th{background:#1a5c44; color:#fff; font-size:12px;}
 <div class="modal-bg" id="endModalBg" onclick="closeEndModal()">
 <div class="modal" onclick="event.stopPropagation()">
 <h3 style="text-align:center; margin-bottom:15px;">⏰ ختم بازی</h3>
-<p style="margin-bottom:10px;"><strong>ټیبل:</strong> <span id="mTable"></span></p>
-<input type="text" id="cNameEnd" placeholder="نام مشتری را بنویسید...">
+<p style="margin-bottom:10px;"><strong>ټیبل:</strong> <span id="mName"></span></p>
+<input type="text" id="customerName" placeholder="نام مشتری (اختیاری)">
 <input type="time" id="eTime">
 <button class="orange" onclick="setEndNow()">⏰ همین الان</button>
 <div class="btns">
@@ -128,11 +129,11 @@ th{background:#1a5c44; color:#fff; font-size:12px;}
 </div>
 </div>
 
-<!-- حذف یک معامله -->
+<!-- پنجره تایید حذف یک معامله -->
 <div class="del-modal-bg" id="delOneModalBg" onclick="closeDelOneModal()">
 <div class="del-modal" onclick="event.stopPropagation()">
 <h3 style="margin-bottom:15px;">⚠️ حذف معامله</h3>
-<p style="margin-bottom:15px;">آیا مطمئن هستید؟</p>
+<p style="margin-bottom:15px;">آیا مطمئن هستید که این معامله را حذف کنید؟</p>
 <div style="display:flex; gap:10px;">
 <button style="background:#999; color:#fff; flex:1;" onclick="closeDelOneModal()">لغو</button>
 <button class="red" style="margin:0; flex:1;" onclick="confirmDeleteOne()">✅ بله، حذف کن</button>
@@ -140,11 +141,11 @@ th{background:#1a5c44; color:#fff; font-size:12px;}
 </div>
 </div>
 
-<!-- حذف همه -->
+<!-- پنجره تایید حذف همه -->
 <div class="del-modal-bg" id="delAllModalBg" onclick="closeDelAllModal()">
 <div class="del-modal" onclick="event.stopPropagation()">
-<h3 style="margin-bottom:15px;">⚠️ حذف همه</h3>
-<p style="margin-bottom:15px;">بازگشت‌ناپذیر است!</p>
+<h3 style="margin-bottom:15px;">⚠️ حذف همه معاملات</h3>
+<p style="margin-bottom:15px;">آیا مطمئن هستید که <strong>همه</strong> معاملات را حذف کنید؟ این عمل بازگشت‌ناپذیر است!</p>
 <div style="display:flex; gap:10px;">
 <button style="background:#999; color:#fff; flex:1;" onclick="closeDelAllModal()">لغو</button>
 <button class="red" style="margin:0; flex:1;" onclick="confirmDeleteAll()">✅ بله، همه را حذف کن</button>
@@ -166,31 +167,27 @@ function t12(t){if(!t)return'—';let [h,m]=t.split(':').map(Number);let p=h>=12
 function fmtMin(m){if(!m)return'—';let h=Math.floor(m/60),mi=m%60;if(h===0)return mi+' دقیقه';if(mi===0)return h+' ساعت';return h+' ساعت و '+mi+' دقیقه';}
 
 function addGame(){
-let table=document.getElementById('cTable').value;
-let sTime=document.getElementById('sTime').value;
-if(!table){alert('لطفاً یو ټیبل انتخاب کړئ');return;}
-if(!sTime){alert('ساعت شروع را انتخاب کنید');return;}
+let n=document.getElementById('cName').value.trim(),s=document.getElementById('sTime').value;
+if(!n){alert('لطفاً یو ټیبل انتخاب کړئ');return;}
+if(!s){alert('ساعت شروع را انتخاب کنید');return;}
 let id=games.length?Math.max(...games.map(g=>g.id))+1:1;
-games.unshift({id:id,date:getDate(),table:table,customer:'نام نامشخص',start:sTime,startFmt:t12(sTime),end:null,endFmt:null,min:null,dur:null,cost:null,status:'open'});
-save();
-document.getElementById('cTable').value='';
-document.getElementById('sTime').value='';
+games.unshift({id:id,date:getDate(),name:n,start:s,startFmt:t12(s),customer:'',end:null,endFmt:null,min:null,dur:null,cost:null,status:'open'});
+save();document.getElementById('cName').value='';document.getElementById('sTime').value='';
 }
 
 function openEndModal(id){
 let g=games.find(x=>x.id===id);if(!g)return;
-selId=id;
-document.getElementById('mTable').textContent=g.table;
-document.getElementById('cNameEnd').value='';
+selId=id;document.getElementById('mName').textContent=g.name;
+document.getElementById('customerName').value='';
 document.getElementById('eTime').value='';
 document.getElementById('endModalBg').classList.add('show');
 }
 
 function closeEndModal(){document.getElementById('endModalBg').classList.remove('show');selId=null;}
-function showFact(g,e,c,d){
+function showFact(g,e,c,d,customer){
 document.getElementById('fDate').textContent=getDate();
-document.getElementById('fTable').textContent=g.table;
-document.getElementById('fName').textContent=g.customer;
+document.getElementById('fName').textContent=g.name;
+document.getElementById('fCustomer').textContent=customer||'—';
 document.getElementById('fStart').textContent=g.startFmt;
 document.getElementById('fEnd').textContent=t12(e);
 document.getElementById('fDur').textContent=d;
@@ -200,38 +197,69 @@ document.getElementById('factBg').classList.add('show');
 function closeFact(){document.getElementById('factBg').classList.remove('show');}
 
 function endGame(){
-let name=document.getElementById('cNameEnd').value.trim();
-let e=document.getElementById('eTime').value;
-if(!name){alert('لطفاً نام مشتری را بنویسید');return;}
-if(!e){alert('ساعت ختم را انتخاب کنید');return;}
+let e=document.getElementById('eTime').value;if(!e){alert('ساعت ختم را انتخاب کنید');return;}
+let customer=document.getElementById('customerName').value.trim();
 let i=games.findIndex(x=>x.id===selId);if(i<0)return;
 let g=games[i];
+
+// محاسبه دقیق: فقط دقیقه‌ها، ثانیه‌ها نادیده گرفته می‌شود
 let [sH,sM]=g.start.split(':').map(Number);
 let [eH,eM]=e.split(':').map(Number);
-let m=(eH*60+eM)-(sH*60+sM);
-if(m<0)m+=1440;
-if(m<=0){alert('ساعت ختم باید بعد از شروع باشد');return;}
-let cost=+(m*2.5/60).toFixed(1);
-let dur=fmtMin(m);
-games[i].customer=name;
-games[i].end=e;
-games[i].endFmt=t12(e);
-games[i].min=m;
-games[i].dur=dur;
-games[i].cost=cost;
-games[i].status='closed';
+
+let totalStart = sH * 60 + sM;
+let totalEnd = eH * 60 + eM;
+
+let m = totalEnd - totalStart;
+if(m < 0) m += 1440;
+if(m <= 0){alert('ساعت ختم باید بعد از شروع باشد');return;}
+
+// فرمول ثابت
+let cost = Math.round(m * 2.5);
+let dur = fmtMin(m);
+
+games[i].end = e;
+games[i].endFmt = t12(e);
+games[i].customer = customer;
+games[i].min = m;
+games[i].dur = dur;
+games[i].cost = cost;
+games[i].status = 'closed';
+
 save();
 closeEndModal();
-showFact(g,e,cost,dur);
+showFact(g, e, cost, dur, customer);
 }
 
-function openDeleteOneModal(id){deleteTargetId=id;document.getElementById('delOneModalBg').classList.add('show');}
-function closeDelOneModal(){document.getElementById('delOneModalBg').classList.remove('show');deleteTargetId=null;}
-function confirmDeleteOne(){if(deleteTargetId===null)return;games=games.filter(g=>g.id!==deleteTargetId);save();closeDelOneModal();document.getElementById('txtBox').classList.remove('show');document.getElementById('srchRes').classList.remove('show');}
+function openDeleteOneModal(id){
+deleteTargetId=id;
+document.getElementById('delOneModalBg').classList.add('show');
+}
+function closeDelOneModal(){
+document.getElementById('delOneModalBg').classList.remove('show');
+deleteTargetId=null;
+}
+function confirmDeleteOne(){
+if(deleteTargetId===null)return;
+games=games.filter(g=>g.id!==deleteTargetId);
+save();
+closeDelOneModal();
+document.getElementById('txtBox').classList.remove('show');
+document.getElementById('srchRes').classList.remove('show');
+}
 
-function confirmClearAll(){document.getElementById('delAllModalBg').classList.add('show');}
-function closeDelAllModal(){document.getElementById('delAllModalBg').classList.remove('show');}
-function confirmDeleteAll(){games=[];save();closeDelAllModal();document.getElementById('txtBox').classList.remove('show');document.getElementById('srchRes').classList.remove('show');}
+function confirmClearAll(){
+document.getElementById('delAllModalBg').classList.add('show');
+}
+function closeDelAllModal(){
+document.getElementById('delAllModalBg').classList.remove('show');
+}
+function confirmDeleteAll(){
+games=[];
+save();
+closeDelAllModal();
+document.getElementById('txtBox').classList.remove('show');
+document.getElementById('srchRes').classList.remove('show');
+}
 
 function saveFile(){
 if(games.length===0){alert('هنوز اطلاعاتی نیست');return;}
@@ -241,7 +269,7 @@ let u=URL.createObjectURL(b);
 let a=document.createElement('a');
 a.href=u;a.download='snooker-'+getDate().replace(/\//g,'-')+'.txt';
 document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
-alert('✅ دانلود شد! در پوشه دانلودها ببینید');
+alert('✅ فایل دانلود شد! در پوشه دانلودها پیدا کنید');
 }
 
 function showTxt(){
@@ -249,15 +277,17 @@ let box=document.getElementById('txtBox');
 box.classList.toggle('show');
 if(box.classList.contains('show')){
 if(games.length===0){box.textContent='هنوز اطلاعاتی وجود ندارد';return;}
-let txt='=== سنوکر کلپ سرک نو — '+getDate()+' ===\n\n',total=0;
+let txt='=== سنوکر کلپ — '+getDate()+' ===\n\n',total=0;
 games.slice().reverse().forEach(g=>{
-txt+='#'+g.id+' | '+g.date+' | '+g.table+' | '+g.customer+'\n';
+txt+='#'+g.id+' | '+g.date+' | '+g.name;
+if(g.customer)txt+=' | مشتری: '+g.customer;
+txt+='\n';
 txt+='شروع: '+g.startFmt+' | ختم: '+(g.endFmt||'باز')+'\n';
 txt+='مدت: '+(g.dur||'در حال بازی')+' | هزینه: '+(g.cost||'—')+' افغانی\n';
 txt+='------------------------------------\n';
-if(g.cost)total+=parseFloat(g.cost);
+if(g.cost)total+=g.cost;
 });
-txt+='\n💰 مجموع کل: '+total.toFixed(1)+' افغانی';
+txt+='\n💰 مجموع کل: '+total+' افغانی';
 box.textContent=txt;
 }
 }
@@ -266,28 +296,28 @@ function doSrch(){
 let v=document.getElementById('srch').value.trim().toLowerCase();
 let box=document.getElementById('srchRes');
 if(!v){box.classList.remove('show');return;}
-let f=games.filter(g=>g.customer.toLowerCase().includes(v)&&g.status==='closed');
+let f=games.filter(g=>g.name.toLowerCase().includes(v)&&g.status==='closed');
 if(f.length===0){box.innerHTML='<strong>نتیجه:</strong><br>معامله‌ای پیدا نشد';box.classList.add('show');return;}
-let t=f.reduce((s,g)=>s+parseFloat(g.cost),0);
-box.innerHTML='<strong>نام مشتری:</strong> '+v+'<br><strong>تعداد بازی:</strong> '+f.length+' بار<br><strong>مجموع پرداخت:</strong> '+t.toFixed(1)+' افغانی';
+let t=f.reduce((s,g)=>s+g.cost,0);
+box.innerHTML='<strong>ټیبل:</strong> '+f[0].name+'<br><strong>تعداد بازی:</strong> '+f.length+' بار<br><strong>مجموع پرداخت:</strong> '+t+' افغانی';
 box.classList.add('show');
 }
 
 function dayTotal(){
 let td=getDate();
-return games.filter(g=>g.date===td&&g.status==='closed').reduce((s,g)=>s+parseFloat(g.cost),0).toFixed(1);
+return games.filter(g=>g.date===td&&g.status==='closed').reduce((s,g)=>s+g.cost,0);
 }
 
 function updList(){
 let openList=document.getElementById('openList');
 let open=games.filter(g=>g.status==='open');
 if(open.length===0){openList.innerHTML='<p style="color:#888;">هنوز بازی شروع نشده</p>';}
-else{openList.innerHTML=open.map(g=>'<div class="open-item"><div><strong>'+g.table+'</strong> — شروع: '+g.startFmt+'</div><button class="green s-btn" onclick="openEndModal('+g.id+')">⏰ ختم</button></div>').join('');}
+else{openList.innerHTML=open.map(g=>'<div class="open-item"><div><strong>'+g.name+'</strong> — شروع: '+g.startFmt+'</div><button class="green s-btn" onclick="openEndModal('+g.id+')">⏰ ختم</button></div>').join('');}
 
 let allList=document.getElementById('allList');
 document.getElementById('daySum').textContent=dayTotal();
 if(games.length===0){allList.innerHTML='<tr><td colspan="9" style="padding:20px; color:#888;">هنوز معامله‌ای نیست</td></tr>';return;}
-allList.innerHTML=games.map(g=>'<tr><td>'+g.id+'</td><td>'+g.date+'</td><td>'+g.table+'</td><td>'+g.customer+'</td><td>'+g.startFmt+'</td><td>'+(g.endFmt||'—')+'</td><td>'+(g.dur||'—')+'</td><td>'+(g.cost||'—')+'</td><td><button class="small-red" onclick="openDeleteOneModal('+g.id+')">حذف</button></td></tr>').join('');
+allList.innerHTML=games.map(g=>'<tr><td>'+g.id+'</td><td>'+g.date+'</td><td>'+g.name+'</td><td>'+(g.customer||'—')+'</td><td>'+g.startFmt+'</td><td>'+(g.endFmt||'—')+'</td><td>'+(g.dur||'—')+'</td><td>'+(g.cost||'—')+'</td><td><button class="small-red" onclick="openDeleteOneModal('+g.id+')">حذف</button></td></tr>').join('');
 }
 
 updList();
