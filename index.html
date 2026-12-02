@@ -2,295 +2,193 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سنوکر کلپ سرک نو</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d31">
+<title>SNOKER CLUB PRO | سنوکر کلپ سرک نو</title>
 <style>
-*{margin:0; padding:0; box-sizing:border-box; font-family:tahoma;}
-body{background:#1a5c44; padding:12px; padding-bottom:80px;}
-.box{background:#fff; border-radius:8px; padding:15px; margin-bottom:12px;}
-h2{color:#1a5c44; font-size:16px; margin-bottom:10px;}
-input, select{width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:16px; margin-bottom:8px;}
-button{width:100%; padding:12px; border:none; border-radius:6px; font-size:16px; cursor:pointer; margin-bottom:8px;}
-.green{background:#27ae60; color:#fff;}
-.orange{background:#f39c12; color:#fff;}
-.purple{background:#8e44ad; color:#fff;}
-.red{background:#c0392b; color:#fff; margin-top:5px;}
-.blue{background:#3498db; color:#fff;}
-.small-red{background:#e74c3c; color:#fff; padding:4px 8px; font-size:12px; width:auto;}
-
-.fact-bg{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center;}
-.fact-bg.show{display:flex;}
-.fact{background:#fff9e6; border:3px solid #ffc107; border-radius:10px; padding:25px; width:90%; max-width:340px; text-align:center;}
-.fact h3{color:#856404; margin-bottom:15px;}
-.fact p{padding:6px 0; font-size:16px; border-bottom:1px dashed #ddd;}
-.fact .total{font-size:22px; font-weight:bold; color:#c0392b; margin-top:10px; border-bottom:none;}
-
-table{width:100%; border-collapse:collapse; margin-top:8px; font-size:11px;}
-th,td{padding:7px 4px; text-align:center; border-bottom:1px solid #eee;}
-th{background:#1a5c44; color:#fff; font-size:12px;}
-.sum{background:#fff3cd; border:2px solid #ffc107; border-radius:6px; padding:10px; margin-top:10px; text-align:center; font-size:16px; font-weight:bold; color:#856404;}
-.search-res{background:#e3f2fd; border-radius:6px; padding:10px; margin-top:8px; display:none;}
-.search-res.show{display:block;}
-.open-sec{background:#fff9e6; border-left:4px solid #f39c12; padding:10px; margin-bottom:8px; border-radius:4px;}
-.open-item{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #ddd; gap:6px; flex-wrap:wrap;}
-.s-btn{width:auto; padding:5px 8px; font-size:12px;}
-.txt-box{background:#f8f9fa; border:1px solid #ddd; border-radius:6px; padding:10px; margin-top:8px; font-size:11px; white-space:pre-wrap; display:none;}
-.txt-box.show{display:block;}
-.tip{font-size:12px; color:#666; margin-top:4px;}
-.footer-box{background:#2c3e50; color:#fff; border-radius:8px; padding:15px; margin-top:15px;}
-
-.modal-bg{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center;}
-.modal-bg.show{display:flex;}
-.modal{background:#fff; padding:20px; border-radius:8px; width:90%; max-width:340px;}
-.btns{display:flex; gap:10px; margin-top:15px;}
-.btns button{flex:1;}
-
-.del-modal-bg{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center;}
-.del-modal-bg.show{display:flex;}
-.del-modal{background:#fff; padding:20px; border-radius:8px; width:90%; max-width:320px; text-align:center;}
+:root{--bg:#f3f6f4;--card:#fff;--green:#164b3a;--green2:#21664d;--gold:#d6a84f;--ink:#17251f;--muted:#718078;--line:#e5ece7;--red:#c94747;--blue:#3978bd;--shadow:0 8px 26px #183d2b10}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700}input,select,textarea{width:100%;padding:11px;border:1px solid #d9e2dc;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #21664d18}label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.app{max-width:1250px;margin:auto;padding:16px}.top{background:linear-gradient(120deg,#10382d,#1c6348);color:#fff;padding:22px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--shadow)}.brand h1{font-size:23px;margin:0 0 7px}.brand p{margin:0;color:#c8ded3;font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.gold{background:var(--gold);color:#251b09}.light{background:#ffffff18;color:#fff;border:1px solid #ffffff35}.nav{display:flex;gap:8px;overflow:auto;padding:14px 0}.nav button{white-space:nowrap;background:#fff;color:var(--muted);border:1px solid var(--line)}.nav button.active{background:var(--green);color:#fff;border-color:var(--green)}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel,.table-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}.metric{position:relative;overflow:hidden}.metric .label{color:var(--muted);font-size:12px}.metric .value{font-size:25px;font-weight:800;margin:10px 0 4px;color:var(--green)}.metric .sub{font-size:11px;color:var(--muted)}.metric .ico{position:absolute;left:15px;top:15px;font-size:22px;opacity:.8}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 12px}.section-title h2{font-size:17px;margin:0}.muted{color:var(--muted)}.panel h3{margin:0 0 14px;font-size:15px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}.btn-green{background:var(--green);color:#fff}.btn-blue{background:var(--blue);color:#fff}.btn-red{background:var(--red);color:#fff}.btn-gray{background:#edf1ee;color:#405148}.btn-gold{background:#f6e8c8;color:#765214}.btn-small{padding:7px 9px;font-size:11px;border-radius:8px}.actions{display:flex;gap:7px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}th{background:#f2f6f3;color:#476052;font-size:11px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:bold}.pill.open{background:#ffeded;color:#b33b3b}.pill.closed{background:#e6f5eb;color:#237347}.pill.debt{background:#fff3d9;color:#966414}.table-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.table-tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.table-tile.busy{border-color:#e9b2ae;background:#fff8f7}.table-tile h3{margin:0 0 8px}.table-tile p{font-size:11px;color:var(--muted);margin:5px 0}.table-tile .state{font-size:11px;font-weight:bold;color:#247447}.table-tile.busy .state{color:#ba4141}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.empty{text-align:center;padding:25px;color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#755b22;padding:12px;border-radius:12px;font-size:12px;line-height:1.8}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 0}.hidden{display:none!important}.chartbar{display:flex;align-items:end;gap:8px;height:145px;padding:12px 5px 0;border-bottom:1px solid var(--line)}.bar-col{flex:1;text-align:center;min-width:0}.bar{background:linear-gradient(#3a8a65,#164b3a);border-radius:7px 7px 0 0;min-height:3px}.bar-col small{display:block;color:var(--muted);font-size:9px;margin-top:6px}.bar-col b{font-size:9px;color:var(--green)}.modal-bg{position:fixed;inset:0;background:#071b13a8;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:18px;padding:20px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 16px;font-size:18px}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}.summary-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line)}.positive{color:#237347}.negative{color:#bd4141}.file-input{display:none}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.table-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media(max-width:520px){.app{padding:10px}.top{padding:17px;align-items:flex-start;flex-direction:column}.brand h1{font-size:19px}.grid{gap:8px}.metric{padding:12px}.metric .value{font-size:21px}.table-grid{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav button{padding:10px 12px}}
+@media print{body{background:#fff}.app{max-width:none;padding:0}.top,.nav,.no-print,.footer{display:none!important}.view{display:none!important}#report.view{display:block!important}.panel,.metric{box-shadow:none;border:0}.report-head{display:block!important}table{min-width:0;font-size:10px}th,td{padding:7px 4px}}
 </style>
 </head>
 <body>
-<h1 style="text-align:center; color:#fff; margin:10px 0;">🎱 سنوکر کلپ سرک نو</h1>
+<div class="app">
+<header class="top">
+ <div class="brand"><h1>🎱 SNOKER CLUB PRO</h1><p>سیستم مدیریت سنوکر کلپ سرک نو</p></div>
+ <div class="top-actions"><button class="gold" onclick="showView('dashboard')">داشبورد</button><button class="light" onclick="backupData()">⬇ پشتیبان‌گیری</button><button class="light" onclick="document.getElementById('restoreFile').click()">⬆ بازیابی</button><input id="restoreFile" class="file-input" type="file" accept=".json,application/json" onchange="restoreData(event)"></div>
+</header>
+<nav class="nav no-print">
+ <button class="active" data-view="dashboard" onclick="showView('dashboard')">🏠 داشبورد</button>
+ <button data-view="games" onclick="showView('games')">🎱 مدیریت بازی‌ها</button>
+ <button data-view="expenses" onclick="showView('expenses')">💸 مصارف</button>
+ <button data-view="customers" onclick="showView('customers')">👥 مشتریان</button>
+ <button data-view="reports" onclick="showView('reports')">📊 گزارش‌ها و PDF</button>
+ <button data-view="settings" onclick="showView('settings')">⚙️ تنظیمات</button>
+</nav>
 
-<div class="box">
-<h2>🔍 جستجوی نام مشتری</h2>
-<input type="text" id="srch" placeholder="نام مشتری را بنویسید..." oninput="doSrch()">
-<div class="search-res" id="srchRes"></div>
+<section id="dashboard" class="view active">
+ <div class="section-title"><h2>خلاصه وضعیت کلپ</h2><span class="muted" id="todayLabel"></span></div>
+ <div class="grid">
+  <div class="metric"><span class="ico">💰</span><div class="label">عاید خالص بازی‌ها</div><div class="value" id="dIncome">۰</div><div class="sub">بعد از تخفیف</div></div>
+  <div class="metric"><span class="ico">💸</span><div class="label">مصارف امروز</div><div class="value" id="dExpense">۰</div><div class="sub">تمام مصارف ثبت‌شده</div></div>
+  <div class="metric"><span class="ico">📈</span><div class="label">مفاد خالص امروز</div><div class="value" id="dProfit">۰</div><div class="sub">عاید منهای مصارف</div></div>
+  <div class="metric"><span class="ico">🎱</span><div class="label">بازی‌های ختم‌شده</div><div class="value" id="dGames">۰</div><div class="sub">تعداد معاملات امروز</div></div>
+ </div>
+ <div class="section-title"><h2>وضعیت میزها</h2><button class="btn-green btn-small" onclick="showView('games')">شروع بازی جدید +</button></div>
+ <div id="tableStatus" class="table-grid"></div>
+ <div class="split" style="margin-top:14px">
+  <div class="panel"><h3>📊 عاید ۷ روز اخیر</h3><div id="weekChart" class="chartbar"></div></div>
+  <div class="panel"><h3>خلاصه مالی امروز</h3><div class="summary-line"><span>مبلغ اصلی بازی‌ها</span><b id="dGross">۰</b></div><div class="summary-line"><span>تخفیف‌ها</span><b id="dDiscount">۰</b></div><div class="summary-line"><span>عاید پس از تخفیف</span><b id="dNet">۰</b></div><div class="summary-line"><span>مصارف</span><b id="dExpense2">۰</b></div><div class="summary-line"><strong>مفاد خالص</strong><strong class="positive" id="dProfit2">۰</strong></div></div>
+ </div>
+ <div class="notice" style="margin-top:14px">یادآوری: برای محاسبه دقیق مفاد، تمام مصارف روزانه را ثبت کنید و در پایان روز از بخش گزارش‌ها PDF بگیرید.</div>
+</section>
+
+<section id="games" class="view">
+ <div class="section-title"><h2>🎱 مدیریت بازی‌ها</h2><span class="muted">نرخ پیش‌فرض: <b id="rateLabel">۱۵۰</b> افغانی در ساعت</span></div>
+ <div class="panel">
+  <h3>شروع بازی جدید</h3>
+  <div class="form-grid">
+   <div class="field"><label>میز سنوکر</label><select id="gameTable"><option value="">انتخاب میز</option><option>میز ۱</option><option>میز ۲</option><option>میز ۳</option><option>میز ۴</option><option>میز ۵</option><option>میز ۶</option></select></div>
+   <div class="field"><label>نام مشتری (اختیاری هنگام شروع)</label><input id="startCustomer" placeholder="نام مشتری"></div>
+   <div class="field"><label>ساعت شروع</label><input type="time" id="startTime"></div>
+   <div class="field"><label>تاریخ بازی</label><input type="date" id="gameDate"></div>
+  </div>
+  <div class="actions" style="margin-top:12px"><button class="btn-gray" onclick="setCurrentTime('startTime')">⏰ همین الان</button><button class="btn-green" onclick="startGame()">شروع بازی</button></div>
+ </div>
+ <div class="section-title"><h2>بازی‌های در حال اجرا</h2></div><div id="openGames" class="table-grid"></div>
+ <div class="section-title"><h2>تاریخچه معاملات</h2><input id="gameSearch" style="max-width:260px" placeholder="جستجوی مشتری یا میز..." oninput="renderGames()"></div>
+ <div class="table-card table-wrap"><table><thead><tr><th>تاریخ</th><th>میز</th><th>مشتری</th><th>شروع</th><th>ختم</th><th>مدت</th><th>اصلی</th><th>تخفیف</th><th>دریافتی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="gamesRows"></tbody></table></div>
+</section>
+
+<section id="expenses" class="view">
+ <div class="section-title"><h2>💸 مدیریت مصارف کلپ</h2></div>
+ <div class="panel">
+  <h3 id="expenseFormTitle">ثبت مصرف جدید</h3>
+  <input type="hidden" id="expenseId">
+  <div class="form-grid">
+   <div class="field"><label>نوع مصرف</label><select id="expenseType"><option>برق</option><option>کرایه</option><option>معاش کارمند</option><option>ترمیم میز و وسایل</option><option>چای و پذیرایی</option><option>آب و نظافت</option><option>خرید وسایل</option><option>سایر</option></select></div>
+   <div class="field"><label>مبلغ (افغانی)</label><input type="number" id="expenseAmount" min="0.01" step="0.01" placeholder="مثلاً ۵۰۰"></div>
+   <div class="field"><label>تاریخ مصرف</label><input type="date" id="expenseDate"></div>
+   <div class="field"><label>شرح مصرف</label><input id="expenseNote" placeholder="توضیحات (اختیاری)"></div>
+  </div>
+  <div class="actions" style="margin-top:12px"><button class="btn-green" onclick="saveExpense()">ثبت مصرف</button><button class="btn-gray" onclick="resetExpenseForm()">پاک‌کردن فورم</button></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="metric"><div class="label">مجموع مصارف امروز</div><div class="value" id="eToday">۰</div></div>
+  <div class="metric"><div class="label">مجموع مصارف این ماه</div><div class="value" id="eMonth">۰</div></div>
+  <div class="metric"><div class="label">تعداد مصارف ثبت‌شده</div><div class="value" id="eCount">۰</div></div>
+  <div class="metric"><div class="label">مصارف کل ثبت‌شده</div><div class="value" id="eAll">۰</div></div>
+ </div>
+ <div class="section-title"><h2>تاریخچه مصارف</h2><input id="expenseSearch" style="max-width:260px" placeholder="جستجوی نوع یا شرح..." oninput="renderExpenses()"></div>
+ <div class="table-card table-wrap"><table><thead><tr><th>تاریخ</th><th>نوع</th><th>شرح</th><th>مبلغ</th><th>عملیات</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+</section>
+
+<section id="customers" class="view">
+ <div class="section-title"><h2>👥 حساب مشتریان</h2></div>
+ <div class="panel"><p class="muted" style="line-height:1.9;margin:0">نام مشتری را جستجو کنید تا تعداد بازی‌ها، مجموع پرداخت و تخفیف‌های او را ببینید. در صورت ثبت بدهی، مبلغ پرداخت‌نشده نیز در حساب او نمایش داده می‌شود.</p><div style="margin-top:12px"><label>جستجوی نام مشتری</label><input id="customerSearch" placeholder="نام مشتری..." oninput="renderCustomers()"></div></div>
+ <div id="customerSummary" class="grid" style="margin-top:14px"></div>
+ <div class="table-card table-wrap" style="margin-top:14px"><table><thead><tr><th>نام مشتری</th><th>تعداد بازی</th><th>مجموع مبلغ اصلی</th><th>تخفیف</th><th>دریافتی</th><th>باقی‌مانده</th></tr></thead><tbody id="customerRows"></tbody></table></div>
+</section>
+
+<section id="reports" class="view">
+ <div class="section-title"><h2>📊 گزارش‌ها و چاپ PDF</h2></div>
+ <div class="panel no-print">
+  <div class="form-grid">
+   <div class="field"><label>از تاریخ</label><input type="date" id="reportFrom"></div>
+   <div class="field"><label>تا تاریخ</label><input type="date" id="reportTo"></div>
+  </div>
+  <div class="actions" style="margin-top:12px"><button class="btn-green" onclick="buildReport()">نمایش گزارش</button><button class="btn-blue" onclick="printReport()">📄 چاپ / ذخیره PDF</button><button class="btn-gray" onclick="setTodayReport()">گزارش امروز</button><button class="btn-gray" onclick="setMonthReport()">گزارش این ماه</button></div>
+ </div>
+ <div id="report" class="view active" style="display:block;margin-top:14px">
+  <div class="panel">
+   <div class="report-head" style="text-align:center;margin-bottom:18px"><h2 style="color:var(--green)">🎱 سنوکر کلپ سرک نو</h2><h3>گزارش مالی</h3><p id="reportPeriod" class="muted"></p></div>
+   <div class="grid">
+    <div class="metric"><div class="label">مبلغ اصلی</div><div class="value" id="rGross">۰</div></div>
+    <div class="metric"><div class="label">تخفیف</div><div class="value" id="rDiscount">۰</div></div>
+    <div class="metric"><div class="label">عاید دریافتی</div><div class="value" id="rIncome">۰</div></div>
+    <div class="metric"><div class="label">مصارف</div><div class="value" id="rExpense">۰</div></div>
+   </div>
+   <div class="summary-line" style="margin:14px 0"><strong>مفاد خالص</strong><strong id="rProfit" class="positive">۰ افغانی</strong></div>
+   <h3 style="margin-top:20px">جزئیات بازی‌ها</h3>
+   <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>مشتری</th><th>میز</th><th>مدت</th><th>مبلغ اصلی</th><th>تخفیف</th><th>دریافتی</th></tr></thead><tbody id="reportGames"></tbody></table></div>
+   <h3 style="margin-top:20px">جزئیات مصارف</h3>
+   <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>نوع مصرف</th><th>شرح</th><th>مبلغ</th></tr></thead><tbody id="reportExpenses"></tbody></table></div>
+   <p class="muted" style="text-align:center;font-size:10px;margin-top:25px">گزارش تولیدشده توسط SNOKER CLUB PRO</p>
+  </div>
+ </div>
+</section>
+
+<section id="settings" class="view">
+ <div class="section-title"><h2>⚙️ تنظیمات برنامه</h2></div>
+ <div class="panel">
+  <h3>تنظیم نرخ بازی</h3><div class="form-grid"><div class="field"><label>قیمت هر ساعت (افغانی)</label><input type="number" id="hourRate" min="1" step="1"></div><div class="field"><label>تعداد میزها</label><input value="۶ میز" disabled></div></div><button class="btn-green" style="margin-top:12px" onclick="saveSettings()">ذخیره تنظیمات</button>
+ </div>
+ <div class="panel" style="margin-top:14px"><h3>پشتیبان‌گیری و بازیابی</h3><p class="muted" style="line-height:1.8">برای محافظت از اطلاعات، به‌طور منظم فایل پشتیبان دانلود کنید. برای انتقال برنامه به موبایل دیگر، فایل پشتیبان را در آن دستگاه بازیابی کنید.</p><div class="actions"><button class="btn-blue" onclick="backupData()">دانلود پشتیبان JSON</button><button class="btn-gray" onclick="document.getElementById('restoreFile').click()">بازیابی پشتیبان</button></div></div>
+ <div class="notice" style="margin-top:14px">اطلاعات این نسخه در حافظه مرورگر همین دستگاه ذخیره می‌شود. پاک‌کردن داده‌های مرورگر یا استفاده از دستگاه دیگر می‌تواند دسترسی به اطلاعات را از بین ببرد؛ فایل پشتیبان را در جای امن نگه دارید. رمز مدیریتی واقعی و همگام‌سازی ابری در نسخه تک‌فایلی HTML وجود ندارد.</div>
+</section>
+<div class="footer">© سنوکر کلپ سرک نو — مدیریت آسان، حساب دقیق</div>
 </div>
 
-<div class="box">
-<h2>▶️ شروع بازی</h2>
-<select id="cTable">
-<option value="">انتخاب ټیبل...</option>
-<option value="Tebal 1">Tebal 1</option>
-<option value="Tebal 2">Tebal 2</option>
-<option value="Tebal 3">Tebal 3</option>
-<option value="Tebal 4">Tebal 4</option>
-<option value="Tebal 5">Tebal 5</option>
-<option value="Tebal 6">Tebal 6</option>
-</select>
-<input type="time" id="sTime">
-<button class="orange" onclick="setNow()">⏰ همین الان</button>
-<button class="green" onclick="addGame()">✅ شروع بازی</button>
-</div>
-
-<div class="box">
-<div class="open-sec">
-<h3>🔵 بازی‌های در حال اجرا</h3>
-<div id="openList"><p style="color:#888;">هنوز بازی شروع نشده</p></div>
-</div>
-
-<h2>📋 لیست معاملات</h2>
-<table>
-<thead><tr><th>#</th><th>تاریخ</th><th>ټیبل</th><th>نام مشتری</th><th>شروع</th><th>ختم</th><th>مدت</th><th>پول</th><th>حذف</th></tr></thead>
-<tbody id="allList"><tr><td colspan="9" style="padding:20px; color:#888;">هنوز معامله‌ای نیست</td></tr></tbody>
-</table>
-<div class="sum">💰 مجموع امروز: <span id="daySum">۰</span> افغانی</div>
-<button class="red" onclick="confirmClearAll()">🗑️ پاک کردن همه معاملات</button>
-</div>
-
-<div class="footer-box">
-<h2 style="color:#fff; margin-bottom:12px; border-bottom:1px solid #444; padding-bottom:8px;">💾 پشتیبان‌گیری و اطلاعات</h2>
-<button class="purple" onclick="saveFile()">📥 دانلود فایل پشتیبان</button>
-<button class="blue" onclick="showTxt()">📄 نمایش تمام اطلاعات</button>
-<div class="txt-box" id="txtBox" style="background:#34495e; color:#fff; border:none;"></div>
-<p class="tip" style="color:#bdc3c7;">فایل در پوشه دانلودها ذخیره می‌شود</p>
-</div>
-
-<!-- فاکتور -->
-<div class="fact-bg" id="factBg" onclick="closeFact()">
-<div class="fact" onclick="event.stopPropagation()">
-<h3>🧾 فاکتور</h3>
-<p><strong>تاریخ:</strong> <span id="fDate"></span></p>
-<p><strong>ټیبل:</strong> <span id="fTable"></span></p>
-<p><strong>نام مشتری:</strong> <span id="fName"></span></p>
-<p><strong>شروع:</strong> <span id="fStart"></span></p>
-<p><strong>ختم:</strong> <span id="fEnd"></span></p>
-<p><strong>مدت:</strong> <span id="fDur"></span></p>
-<p class="total">💰 مبلغ: <span id="fCost"></span> افغانی</p>
-<button class="green" onclick="closeFact()">✓ بستن</button>
-</div>
-</div>
-
-<!-- پنجره ختم بازی -->
-<div class="modal-bg" id="endModalBg" onclick="closeEndModal()">
-<div class="modal" onclick="event.stopPropagation()">
-<h3 style="text-align:center; margin-bottom:15px;">⏰ ختم بازی</h3>
-<p style="margin-bottom:10px;"><strong>ټیبل:</strong> <span id="mTable"></span></p>
-<input type="text" id="cNameEnd" placeholder="نام مشتری را بنویسید...">
-<input type="time" id="eTime">
-<button class="orange" onclick="setEndNow()">⏰ همین الان</button>
-<div class="btns">
-<button style="background:#999; color:#fff; flex:1;" onclick="closeEndModal()">لغو</button>
-<button class="green" onclick="endGame()">✅ ختم و محاسبه</button>
-</div>
-</div>
-</div>
-
-<!-- حذف یک معامله -->
-<div class="del-modal-bg" id="delOneModalBg" onclick="closeDelOneModal()">
-<div class="del-modal" onclick="event.stopPropagation()">
-<h3 style="margin-bottom:15px;">⚠️ حذف معامله</h3>
-<p style="margin-bottom:15px;">آیا مطمئن هستید؟</p>
-<div style="display:flex; gap:10px;">
-<button style="background:#999; color:#fff; flex:1;" onclick="closeDelOneModal()">لغو</button>
-<button class="red" style="margin:0; flex:1;" onclick="confirmDeleteOne()">✅ بله، حذف کن</button>
-</div>
-</div>
-</div>
-
-<!-- حذف همه -->
-<div class="del-modal-bg" id="delAllModalBg" onclick="closeDelAllModal()">
-<div class="del-modal" onclick="event.stopPropagation()">
-<h3 style="margin-bottom:15px;">⚠️ حذف همه</h3>
-<p style="margin-bottom:15px;">بازگشت‌ناپذیر است!</p>
-<div style="display:flex; gap:10px;">
-<button style="background:#999; color:#fff; flex:1;" onclick="closeDelAllModal()">لغو</button>
-<button class="red" style="margin:0; flex:1;" onclick="confirmDeleteAll()">✅ بله، همه را حذف کن</button>
-</div>
-</div>
-</div>
-
+<div class="modal-bg" id="endModal"><div class="modal">
+ <h2>⏱️ ختم بازی و محاسبه حساب</h2><input type="hidden" id="endGameId">
+ <div class="form-grid">
+  <div class="field full"><label>نام مشتری</label><input id="endCustomer" placeholder="نام مشتری"></div>
+  <div class="field"><label>ساعت ختم</label><input type="time" id="endTime"></div>
+  <div class="field"><label>تخفیف (افغانی)</label><input type="number" id="discount" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>مبلغ پرداخت‌شده</label><input type="number" id="paidAmount" min="0" step="0.01" placeholder="خالی بماند = کل مبلغ"></div>
+  <div class="field"><label>توضیحات</label><input id="gameNote" placeholder="اختیاری"></div>
+ </div>
+ <div class="notice" id="costPreview" style="margin-top:12px">هزینه پس از واردکردن ساعت ختم محاسبه می‌شود.</div>
+ <div class="modal-actions"><button class="btn-gray" onclick="closeEnd()">انصراف</button><button class="btn-green" onclick="finishGame()">ثبت حساب و ختم</button></div>
+</div></div>
+<div class="modal-bg" id="invoiceModal"><div class="modal" id="invoiceContent"><h2>🧾 فاکتور مشتری</h2><div id="invoiceDetails"></div><div class="modal-actions no-print"><button class="btn-gray" onclick="closeInvoice()">بستن</button><button class="btn-blue" onclick="printInvoice()">چاپ فاکتور</button></div></div></div>
 <script>
-let games = JSON.parse(localStorage.getItem('snookerData') || '[]');
-let selId = null;
-let deleteTargetId = null;
-
-function save(){localStorage.setItem('snookerData', JSON.stringify(games)); updList();}
-function getDate(){let d=new Date(); return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();}
-function getTime(){let d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-function setNow(){document.getElementById('sTime').value=getTime();}
-function setEndNow(){document.getElementById('eTime').value=getTime();}
-function t12(t){if(!t)return'—';let [h,m]=t.split(':').map(Number);let p=h>=12?'ب':'ق';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+p;}
-function fmtMin(m){if(!m)return'—';let h=Math.floor(m/60),mi=m%60;if(h===0)return mi+' دقیقه';if(mi===0)return h+' ساعت';return h+' ساعت و '+mi+' دقیقه';}
-
-function addGame(){
-let table=document.getElementById('cTable').value;
-let sTime=document.getElementById('sTime').value;
-if(!table){alert('لطفاً یو ټیبل انتخاب کړئ');return;}
-if(!sTime){alert('ساعت شروع را انتخاب کنید');return;}
-let id=games.length?Math.max(...games.map(g=>g.id))+1:1;
-games.unshift({id:id,date:getDate(),table:table,customer:'نام نامشخص',start:sTime,startFmt:t12(sTime),end:null,endFmt:null,min:null,dur:null,cost:null,status:'open'});
-save();
-document.getElementById('cTable').value='';
-document.getElementById('sTime').value='';
-}
-
-function openEndModal(id){
-let g=games.find(x=>x.id===id);if(!g)return;
-selId=id;
-document.getElementById('mTable').textContent=g.table;
-document.getElementById('cNameEnd').value='';
-document.getElementById('eTime').value='';
-document.getElementById('endModalBg').classList.add('show');
-}
-
-function closeEndModal(){document.getElementById('endModalBg').classList.remove('show');selId=null;}
-function showFact(g,e,c,d){
-document.getElementById('fDate').textContent=getDate();
-document.getElementById('fTable').textContent=g.table;
-document.getElementById('fName').textContent=g.customer;
-document.getElementById('fStart').textContent=g.startFmt;
-document.getElementById('fEnd').textContent=t12(e);
-document.getElementById('fDur').textContent=d;
-document.getElementById('fCost').textContent=c;
-document.getElementById('factBg').classList.add('show');
-}
-function closeFact(){document.getElementById('factBg').classList.remove('show');}
-
-function endGame(){
-let name=document.getElementById('cNameEnd').value.trim();
-let e=document.getElementById('eTime').value;
-if(!name){alert('لطفاً نام مشتری را بنویسید');return;}
-if(!e){alert('ساعت ختم را انتخاب کنید');return;}
-let i=games.findIndex(x=>x.id===selId);if(i<0)return;
-let g=games[i];
-let [sH,sM]=g.start.split(':').map(Number);
-let [eH,eM]=e.split(':').map(Number);
-let m=(eH*60+eM)-(sH*60+sM);
-if(m<0)m+=1440;
-if(m<=0){alert('ساعت ختم باید بعد از شروع باشد');return;}
-let cost=+(m*2.5/60).toFixed(1);
-let dur=fmtMin(m);
-games[i].customer=name;
-games[i].end=e;
-games[i].endFmt=t12(e);
-games[i].min=m;
-games[i].dur=dur;
-games[i].cost=cost;
-games[i].status='closed';
-save();
-closeEndModal();
-showFact(g,e,cost,dur);
-}
-
-function openDeleteOneModal(id){deleteTargetId=id;document.getElementById('delOneModalBg').classList.add('show');}
-function closeDelOneModal(){document.getElementById('delOneModalBg').classList.remove('show');deleteTargetId=null;}
-function confirmDeleteOne(){if(deleteTargetId===null)return;games=games.filter(g=>g.id!==deleteTargetId);save();closeDelOneModal();document.getElementById('txtBox').classList.remove('show');document.getElementById('srchRes').classList.remove('show');}
-
-function confirmClearAll(){document.getElementById('delAllModalBg').classList.add('show');}
-function closeDelAllModal(){document.getElementById('delAllModalBg').classList.remove('show');}
-function confirmDeleteAll(){games=[];save();closeDelAllModal();document.getElementById('txtBox').classList.remove('show');document.getElementById('srchRes').classList.remove('show');}
-
-function saveFile(){
-if(games.length===0){alert('هنوز اطلاعاتی نیست');return;}
-let str=JSON.stringify(games,null,2);
-let b=new Blob([str],{type:'text/plain'});
-let u=URL.createObjectURL(b);
-let a=document.createElement('a');
-a.href=u;a.download='snooker-'+getDate().replace(/\//g,'-')+'.txt';
-document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
-alert('✅ دانلود شد! در پوشه دانلودها ببینید');
-}
-
-function showTxt(){
-let box=document.getElementById('txtBox');
-box.classList.toggle('show');
-if(box.classList.contains('show')){
-if(games.length===0){box.textContent='هنوز اطلاعاتی وجود ندارد';return;}
-let txt='=== سنوکر کلپ سرک نو — '+getDate()+' ===\n\n',total=0;
-games.slice().reverse().forEach(g=>{
-txt+='#'+g.id+' | '+g.date+' | '+g.table+' | '+g.customer+'\n';
-txt+='شروع: '+g.startFmt+' | ختم: '+(g.endFmt||'باز')+'\n';
-txt+='مدت: '+(g.dur||'در حال بازی')+' | هزینه: '+(g.cost||'—')+' افغانی\n';
-txt+='------------------------------------\n';
-if(g.cost)total+=parseFloat(g.cost);
-});
-txt+='\n💰 مجموع کل: '+total.toFixed(1)+' افغانی';
-box.textContent=txt;
-}
-}
-
-function doSrch(){
-let v=document.getElementById('srch').value.trim().toLowerCase();
-let box=document.getElementById('srchRes');
-if(!v){box.classList.remove('show');return;}
-let f=games.filter(g=>g.customer.toLowerCase().includes(v)&&g.status==='closed');
-if(f.length===0){box.innerHTML='<strong>نتیجه:</strong><br>معامله‌ای پیدا نشد';box.classList.add('show');return;}
-let t=f.reduce((s,g)=>s+parseFloat(g.cost),0);
-box.innerHTML='<strong>نام مشتری:</strong> '+v+'<br><strong>تعداد بازی:</strong> '+f.length+' بار<br><strong>مجموع پرداخت:</strong> '+t.toFixed(1)+' افغانی';
-box.classList.add('show');
-}
-
-function dayTotal(){
-let td=getDate();
-return games.filter(g=>g.date===td&&g.status==='closed').reduce((s,g)=>s+parseFloat(g.cost),0).toFixed(1);
-}
-
-function updList(){
-let openList=document.getElementById('openList');
-let open=games.filter(g=>g.status==='open');
-if(open.length===0){openList.innerHTML='<p style="color:#888;">هنوز بازی شروع نشده</p>';}
-else{openList.innerHTML=open.map(g=>'<div class="open-item"><div><strong>'+g.table+'</strong> — شروع: '+g.startFmt+'</div><button class="green s-btn" onclick="openEndModal('+g.id+')">⏰ ختم</button></div>').join('');}
-
-let allList=document.getElementById('allList');
-document.getElementById('daySum').textContent=dayTotal();
-if(games.length===0){allList.innerHTML='<tr><td colspan="9" style="padding:20px; color:#888;">هنوز معامله‌ای نیست</td></tr>';return;}
-allList.innerHTML=games.map(g=>'<tr><td>'+g.id+'</td><td>'+g.date+'</td><td>'+g.table+'</td><td>'+g.customer+'</td><td>'+g.startFmt+'</td><td>'+(g.endFmt||'—')+'</td><td>'+(g.dur||'—')+'</td><td>'+(g.cost||'—')+'</td><td><button class="small-red" onclick="openDeleteOneModal('+g.id+')">حذف</button></td></tr>').join('');
-}
-
-updList();
+const KEY='snookerClubPro_v1';
+const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const nowTime=()=>{let d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const money=n=>(Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:1});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data={games:[],expenses:[],rate:150,nextId:1,nextExpenseId:1};
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.games)&&Array.isArray(x.expenses))data={...data,...x}}catch(e){alert('خواندن اطلاعات ذخیره‌شده با مشکل روبه‌رو شد. لطفاً فایل پشتیبان را بررسی کنید.')} }
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='reports'&&!document.getElementById('reportFrom').value)setTodayReport()}
+function setCurrentTime(id){document.getElementById(id).value=nowTime()}
+function dateFa(s){if(!s)return'—';let [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
+function startGame(){let table=document.getElementById('gameTable').value,time=document.getElementById('startTime').value,date=document.getElementById('gameDate').value||today();if(!table||!time)return alert('لطفاً میز و ساعت شروع را انتخاب کنید');if(data.games.some(g=>g.table===table&&g.status==='open'))return alert('این میز در حال حاضر بازی فعال دارد.');let id=data.nextId++;data.games.unshift({id,table,start:time,date,customer:document.getElementById('startCustomer').value.trim(),status:'open'});document.getElementById('gameTable').value='';document.getElementById('startTime').value=nowTime();document.getElementById('startCustomer').value='';save();alert('بازی شروع شد.')}
+function openEnd(id){let g=data.games.find(x=>x.id===id);if(!g)return;document.getElementById('endGameId').value=id;document.getElementById('endCustomer').value=g.customer||'';document.getElementById('endTime').value=nowTime();document.getElementById('discount').value=0;document.getElementById('paidAmount').value='';document.getElementById('gameNote').value='';previewCost();document.getElementById('endModal').classList.add('show')}
+function closeEnd(){document.getElementById('endModal').classList.remove('show')}
+function previewCost(){let g=data.games.find(x=>x.id==document.getElementById('endGameId').value);if(!g)return;let e=document.getElementById('endTime').value;if(!e)return;let m=minutes(g.start,e);let gross=Math.round(m*data.rate/60*100)/100;document.getElementById('costPreview').textContent=`مدت: ${duration(m)} | مبلغ اصلی: ${money(gross)} افغانی`}
+function minutes(s,e){let [a,b]=s.split(':').map(Number),[c,d]=e.split(':').map(Number),m=c*60+d-(a*60+b);if(m<0)m+=1440;return m}
+function duration(m){let h=Math.floor(m/60),r=m%60;return h?`${h} ساعت و ${r} دقیقه`:`${r} دقیقه`}
+document.getElementById('endTime').addEventListener('input',previewCost);
+function finishGame(){let id=Number(document.getElementById('endGameId').value),g=data.games.find(x=>x.id===id),name=document.getElementById('endCustomer').value.trim(),end=document.getElementById('endTime').value,discount=Number(document.getElementById('discount').value||0);if(!g||!name||!end)return alert('نام مشتری و ساعت ختم را وارد کنید');let mins=minutes(g.start,end);if(mins<=0)return alert('مدت بازی باید بیشتر از صفر باشد');let gross=Math.round(mins*data.rate/60*100)/100;if(discount<0||discount>gross)return alert('مبلغ تخفیف معتبر نیست');let net=Math.round((gross-discount)*100)/100,paidRaw=document.getElementById('paidAmount').value,paid=paidRaw===''?net:Number(paidRaw);if(!Number.isFinite(paid)||paid<0||paid>net)return alert('مبلغ پرداخت‌شده باید بین صفر و مبلغ نهایی باشد');Object.assign(g,{customer:name,end,date:g.date,minutes:mins,duration:duration(mins),gross,discount,net,paid,due:Math.round((net-paid)*100)/100,note:document.getElementById('gameNote').value.trim(),status:'closed'});closeEnd();save();showInvoice(g)}
+function showInvoice(g){document.getElementById('invoiceDetails').innerHTML=`<div class="summary-line"><span>تاریخ</span><b>${dateFa(g.date)}</b></div><div class="summary-line"><span>مشتری</span><b>${esc(g.customer)}</b></div><div class="summary-line"><span>میز</span><b>${esc(g.table)}</b></div><div class="summary-line"><span>مدت</span><b>${esc(g.duration)}</b></div><div class="summary-line"><span>مبلغ اصلی</span><b>${money(g.gross)} افغانی</b></div><div class="summary-line"><span>تخفیف</span><b>${money(g.discount)} افغانی</b></div><div class="summary-line"><span>مبلغ نهایی</span><b>${money(g.net)} افغانی</b></div><div class="summary-line"><span>پرداخت‌شده</span><b>${money(g.paid)} افغانی</b></div><div class="summary-line"><span>باقی‌مانده</span><b class="${g.due?'negative':'positive'}">${money(g.due)} افغانی</b></div>`;document.getElementById('invoiceModal').classList.add('show')}
+function closeInvoice(){document.getElementById('invoiceModal').classList.remove('show')}
+function printInvoice(){let content=document.getElementById('invoiceContent').innerHTML,w=window.open('','_blank');if(!w)return alert('اجازه بازشدن پنجره چاپ را بدهید');w.document.write(`<html lang="fa" dir="rtl"><meta charset="utf-8"><title>فاکتور سنوکر</title><style>body{font-family:Tahoma;padding:25px}h2{text-align:center;color:#164b3a}.summary-line{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #ddd}.no-print{display:none}</style><h2>🎱 سنوکر کلپ سرک نو</h2>${content}</html>`);w.document.close();w.print()}
+function deleteGame(id){if(confirm('این معامله حذف شود؟')){data.games=data.games.filter(g=>g.id!==id);save()}}
+function saveExpense(){let id=document.getElementById('expenseId').value,amount=Number(document.getElementById('expenseAmount').value),date=document.getElementById('expenseDate').value||today(),type=document.getElementById('expenseType').value,note=document.getElementById('expenseNote').value.trim();if(!amount||amount<0)return alert('مبلغ مصرف را درست وارد کنید');if(id){let e=data.expenses.find(x=>x.id===Number(id));Object.assign(e,{amount,date,type,note})}else data.expenses.unshift({id:data.nextExpenseId++,amount,date,type,note});resetExpenseForm();save()}
+function resetExpenseForm(){['expenseId','expenseAmount','expenseNote'].forEach(id=>document.getElementById(id).value='');document.getElementById('expenseDate').value=today();document.getElementById('expenseFormTitle').textContent='ثبت مصرف جدید'}
+function editExpense(id){let e=data.expenses.find(x=>x.id===id);if(!e)return;document.getElementById('expenseId').value=e.id;document.getElementById('expenseType').value=e.type;document.getElementById('expenseAmount').value=e.amount;document.getElementById('expenseDate').value=e.date;document.getElementById('expenseNote').value=e.note;document.getElementById('expenseFormTitle').textContent='ویرایش مصرف';showView('expenses');window.scrollTo(0,0)}
+function deleteExpense(id){if(confirm('این مصرف حذف شود؟')){data.expenses=data.expenses.filter(e=>e.id!==id);save()}}
+function sum(a,fn){return a.reduce((s,x)=>s+fn(x),0)}
+function renderDashboard(){let t=today(),gs=data.games.filter(g=>g.date===t&&g.status==='closed'),es=data.expenses.filter(e=>e.date===t),gross=sum(gs,g=>g.gross??g.net??0),discount=sum(gs,g=>g.discount??0),income=sum(gs,g=>g.net??g.cost??0),expense=sum(es,e=>e.amount),profit=income-expense;[['dIncome',income],['dExpense',expense],['dProfit',profit],['dGames',gs.length],['dGross',gross],['dDiscount',discount],['dNet',income],['dExpense2',expense],['dProfit2',profit]].forEach(([id,v])=>document.getElementById(id).textContent=typeof v==='number'&&id==='dGames'?v:money(v)+' افغانی');document.getElementById('todayLabel').textContent='امروز: '+dateFa(t);let busy=data.games.filter(g=>g.status==='open');document.getElementById('tableStatus').innerHTML=Array.from({length:6},(_,i)=>{let table='میز '+(i+1),g=busy.find(x=>x.table===table);return `<div class="table-tile ${g?'busy':''}"><h3>🎱 ${table}</h3><div class="state">${g?'● در حال بازی':'● خالی'}</div><p>${g?'شروع: '+g.start+' | '+esc(g.customer||'مشتری ثبت نشده'):'آماده استفاده'}</p>${g?`<button class="btn-red btn-small" onclick="openEnd(${g.id})">ختم بازی</button>`:''}</div>`}).join('');let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)}let vals=days.map(d=>sum(data.games.filter(g=>g.date===d&&g.status==='closed'),g=>g.net??g.cost??0)),max=Math.max(1,...vals);document.getElementById('weekChart').innerHTML=days.map((d,i)=>`<div class="bar-col"><b>${money(vals[i])}</b><div class="bar" style="height:${Math.max(3,vals[i]/max*95)}px"></div><small>${d.slice(8,10)}/${d.slice(5,7)}</small></div>`).join('')}
+function renderGames(){let open=data.games.filter(g=>g.status==='open');document.getElementById('openGames').innerHTML=open.length?open.map(g=>`<div class="table-tile busy"><h3>🎱 ${esc(g.table)}</h3><p>شروع: ${g.start} | ${dateFa(g.date)}</p><p>مشتری: ${esc(g.customer||'ثبت نشده')}</p><button class="btn-green btn-small" onclick="openEnd(${g.id})">ختم و محاسبه</button></div>`).join(''):'<div class="panel empty">هیچ بازی فعالی وجود ندارد.</div>';let q=(document.getElementById('gameSearch').value||'').trim().toLowerCase(),arr=data.games.filter(g=>(g.customer||'').toLowerCase().includes(q)||g.table.toLowerCase().includes(q));document.getElementById('gamesRows').innerHTML=arr.length?arr.map(g=>`<tr><td>${dateFa(g.date)}</td><td>${esc(g.table)}</td><td>${esc(g.customer||'—')}</td><td>${g.start}</td><td>${g.end||'—'}</td><td>${g.duration||'در جریان'}</td><td>${g.status==='closed'?money(g.gross??g.net):'—'}</td><td>${g.status==='closed'?money(g.discount??0):'—'}</td><td>${g.status==='closed'?money(g.net??g.cost):'—'}</td><td><span class="pill ${g.status}">${g.status==='open'?'در حال بازی':'ختم‌شده'}</span>${g.due?'<span class="pill debt">بدهکار</span>':''}</td><td><div class="actions">${g.status==='open'?`<button class="btn-green btn-small" onclick="openEnd(${g.id})">ختم</button>`:`<button class="btn-blue btn-small" onclick="showInvoice(data.games.find(x=>x.id===${g.id}))">فاکتور</button>`}<button class="btn-red btn-small" onclick="deleteGame(${g.id})">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="11" class="empty">معامله‌ای ثبت نشده است.</td></tr>'}
+function renderExpenses(){let t=today(),month=t.slice(0,7),es=data.expenses,q=(document.getElementById('expenseSearch').value||'').toLowerCase();document.getElementById('eToday').textContent=money(sum(es.filter(e=>e.date===t),e=>e.amount));document.getElementById('eMonth').textContent=money(sum(es.filter(e=>e.date.startsWith(month)),e=>e.amount));document.getElementById('eCount').textContent=es.length;document.getElementById('eAll').textContent=money(sum(es,e=>e.amount));let arr=es.filter(e=>e.type.toLowerCase().includes(q)||e.note.toLowerCase().includes(q));document.getElementById('expenseRows').innerHTML=arr.length?arr.map(e=>`<tr><td>${dateFa(e.date)}</td><td>${esc(e.type)}</td><td>${esc(e.note||'—')}</td><td>${money(e.amount)}</td><td><button class="btn-gold btn-small" onclick="editExpense(${e.id})">ویرایش</button> <button class="btn-red btn-small" onclick="deleteExpense(${e.id})">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">مصرفی ثبت نشده است.</td></tr>'}
+function renderCustomers(){let q=(document.getElementById('customerSearch').value||'').trim().toLowerCase(),map={};data.games.filter(g=>g.status==='closed').forEach(g=>{let n=g.customer||'نامشخص';if(!map[n])map[n]={name:n,count:0,gross:0,discount:0,net:0,due:0};let x=map[n];x.count++;x.gross+=g.gross??g.net??0;x.discount+=g.discount??0;x.net+=g.net??g.cost??0;x.due+=g.due??0});let a=Object.values(map).filter(x=>x.name.toLowerCase().includes(q));document.getElementById('customerRows').innerHTML=a.length?a.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.count}</td><td>${money(x.gross)}</td><td>${money(x.discount)}</td><td>${money(x.net)}</td><td class="${x.due?'negative':'positive'}">${money(x.due)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">مشتری پیدا نشد.</td></tr>';document.getElementById('customerSummary').innerHTML=`<div class="metric"><div class="label">تعداد مشتریان ثبت‌شده</div><div class="value">${a.length}</div></div><div class="metric"><div class="label">مجموع بدهکاری مشتریان</div><div class="value">${money(sum(a,x=>x.due))}</div></div>`}
+function setTodayReport(){document.getElementById('reportFrom').value=today();document.getElementById('reportTo').value=today();buildReport()}
+function setMonthReport(){document.getElementById('reportFrom').value=today().slice(0,7)+'-01';document.getElementById('reportTo').value=today();buildReport()}
+function buildReport(){let from=document.getElementById('reportFrom').value||today(),to=document.getElementById('reportTo').value||today();if(from>to)return alert('تاریخ شروع نباید بعد از تاریخ ختم باشد');let gs=data.games.filter(g=>g.status==='closed'&&g.date>=from&&g.date<=to),es=data.expenses.filter(e=>e.date>=from&&e.date<=to),gross=sum(gs,g=>g.gross??g.net??0),discount=sum(gs,g=>g.discount??0),income=sum(gs,g=>g.net??g.cost??0),expense=sum(es,e=>e.amount),profit=income-expense;document.getElementById('reportPeriod').textContent=`از ${dateFa(from)} تا ${dateFa(to)}`;[['rGross',gross],['rDiscount',discount],['rIncome',income],['rExpense',expense]].forEach(([id,v])=>document.getElementById(id).textContent=money(v)+' افغانی');document.getElementById('rProfit').textContent=money(profit)+' افغانی';document.getElementById('rProfit').className=profit<0?'negative':'positive';document.getElementById('reportGames').innerHTML=gs.length?gs.map(g=>`<tr><td>${dateFa(g.date)}</td><td>${esc(g.customer)}</td><td>${esc(g.table)}</td><td>${esc(g.duration)}</td><td>${money(g.gross??g.net)}</td><td>${money(g.discount??0)}</td><td>${money(g.net??g.cost)}</td></tr>`).join(''):'<tr><td colspan="7">بازی ثبت نشده است</td></tr>';document.getElementById('reportExpenses').innerHTML=es.length?es.map(e=>`<tr><td>${dateFa(e.date)}</td><td>${esc(e.type)}</td><td>${esc(e.note||'—')}</td><td>${money(e.amount)}</td></tr>`).join(''):'<tr><td colspan="4">مصرف ثبت نشده است</td></tr>'}
+function printReport(){buildReport();window.print()}
+function saveSettings(){let r=Number(document.getElementById('hourRate').value);if(!r||r<1)return alert('نرخ معتبر وارد کنید');data.rate=r;save();alert('تنظیمات ذخیره شد')}
+function backupData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='snooker-backup-'+today()+'.json';a.click();URL.revokeObjectURL(u)}
+function restoreData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.games)||!Array.isArray(x.expenses))throw Error();if(!confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟'))return;data={...data,...x};save();alert('اطلاعات بازیابی شد')}catch(e){alert('فایل پشتیبان معتبر نیست')}ev.target.value=''};r.readAsText(f)}
+function renderAll(){renderDashboard();renderGames();renderExpenses();renderCustomers();document.getElementById('rateLabel').textContent=money(data.rate);document.getElementById('hourRate').value=data.rate}
+load();
+document.getElementById('startTime').value=nowTime();document.getElementById('gameDate').value=today();document.getElementById('expenseDate').value=today();
+document.getElementById('hourRate').value=data.rate;
+renderAll();setTodayReport();
 </script>
 </body>
 </html>
