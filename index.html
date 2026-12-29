@@ -190,5 +190,50 @@ document.getElementById('startTime').value=nowTime();document.getElementById('ga
 document.getElementById('hourRate').value=data.rate;
 renderAll();setTodayReport();
 </script>
+<script>
+(()=>{
+const box=document.createElement('div');box.className='panel no-print';box.style.margin='12px 0';
+box.innerHTML='<h3>🔔 درخواست‌های مشتریان</h3><div id="reqs"></div><div class="actions" style="margin-top:10px"><button class="btn-gray btn-small" id="menuBtn">تنظیم منوی کانتین</button><a href="/qr" target="_blank">چاپ بارکود میزها</a></div>';
+document.querySelector('.nav').after(box);
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const faTable=t=>'میز '+'۱۲۳۴۵۶'[t-1];
+const canteen=g=>(g.items||[]).reduce((a,i)=>a+i.price*i.qty,0);
+const lines=g=>[['مدت',g.duration],['بازی',money(g.net)+' افغانی'],...(g.items||[]).map(i=>[i.name+' × '+i.qty,money(i.price*i.qty)+' افغانی']),['مجموع',money(g.net+canteen(g))+' افغانی']];
+const base=window.showInvoice;
+window.showInvoice=g=>{base(g);if(g.items)document.getElementById('invoiceDetails').innerHTML+='<h3>کانتین</h3>'+lines(g).slice(2).map(l=>`<div class="summary-line"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')};
+let db,busy=false;
+async function act(kind,id,ok){
+ if(kind==='s'){let s=db.sessions[id];
+  if(ok&&!data.games.some(g=>g.sid===id)){if(data.games.some(g=>g.table===faTable(s.table)&&g.status==='open'))return alert('این میز بازی فعال دارد');data.games.unshift({id:data.nextId++,sid:id,table:faTable(s.table),start:nowTime(),date:today(),customer:s.name,status:'open'});save()}
+  await post('/api/admin/session',{id,status:ok?'active':'rejected'})}
+ else{let o=db.orders[id],g=data.games.find(g=>g.sid===o.sid&&g.status==='open');
+  if(ok){if(!g)return alert('بازی فعال پیدا نشد');g.items=g.items||[];if(!(g.orderIds||[]).includes(id)){g.items.push(...o.items);g.orderIds=[...(g.orderIds||[]),id];save()}}
+  await post('/api/admin/order',{id,status:ok?'approved':'rejected'})}
+ poll()}
+async function poll(){
+ if(busy)return;busy=true;
+ try{db=await(await fetch('/api/admin')).json();let h='';
+  for(const s of Object.values(db.sessions)){
+   const g=data.games.find(g=>g.sid===s.id);
+   const row=(t,k,id,yes)=>`<div class="summary-line"><span>${t}</span><span class="actions">${yes}${k?`<button class="btn-red btn-small" data-k="${k}" data-id="${id}">رد</button>`:''}</span></div>`;
+   const ok=(k,id)=>`<button class="btn-green btn-small" data-k="${k}" data-id="${id}" data-ok="1">تأیید</button>`;
+   if(s.status==='pending')h+=row(`${faTable(s.table)}: ${esc(s.name)} می‌خواهد بازی شروع کند`,'s',s.id,ok('s',s.id));
+   if(s.status!=='active')continue;
+   if(!g){await post('/api/admin/session',{id:s.id,status:'rejected'});continue}
+   if(g.status==='closed'){await post('/api/admin/session',{id:s.id,status:'closed',invoice:{lines:lines(g)}});continue}
+   for(const o of Object.values(db.orders))if(o.sid===s.id&&o.status==='pending')h+=row(`${faTable(s.table)}: ${o.items.map(i=>esc(i.name)+' × '+i.qty).join('، ')}`,'o',o.id,ok('o',o.id));
+   if(s.endAsked)h+=row(`${faTable(s.table)}: درخواست ختم بازی`,'',0,`<button class="btn-blue btn-small" onclick="openEnd(${g.id})">ختم و محاسبه</button>`)}
+  document.getElementById('reqs').innerHTML=h||'<span class="muted">درخواست تازه نیست.</span>';
+ }catch(e){document.getElementById('reqs').textContent='سرور خاموش است. server.py را اجرا کنید.'}
+ busy=false}
+box.addEventListener('click',e=>{const d=e.target.dataset;if(d.k)act(d.k,d.id,!!d.ok)});
+document.getElementById('menuBtn').onclick=async()=>{
+ const cur=db.menu.map(m=>m.name+'='+m.price).join('، ');
+ const t=prompt('هر جنس به شکل نام=نرخ، با ویرگول جدا شود',cur);if(t===null)return;
+ const menu=t.split(/[،,]/).map(p=>p.split('=')).filter(a=>a[0].trim()&&Number(a[1])>0).map(a=>({name:a[0].trim(),price:Number(a[1])}));
+ await post('/api/admin/menu',{menu});poll()};
+poll();setInterval(poll,3000);
+})();
+</script>
 </body>
 </html>
