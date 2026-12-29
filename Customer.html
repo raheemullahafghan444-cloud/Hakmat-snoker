@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>میز سنوکر</title>
+<style>body{margin:0;background:#10382d;color:#fff;font:16px Tahoma;padding:18px;max-width:440px;margin:auto}h1{font-size:44px;margin:8px 0 20px;color:#d6a84f}input,button{font:inherit;box-sizing:border-box;border-radius:10px;border:0;padding:12px}input,.main{width:100%;margin:6px 0}button{background:#d6a84f;color:#251b09;font-weight:700}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ffffff30}.row input{width:70px}</style>
+<h1 id="t"></h1><div id="app"></div>
+<script>
+const n=Number(new URLSearchParams(location.search).get('n')),key='table'+n,$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let id=localStorage.getItem(key),menu=[],last='';
+$('t').textContent='میز '+n;
+const post=async(u,b)=>{try{let r=await(await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})).json();if(r.error)alert(r.error);return r}catch(e){alert('ارتباط قطع است. وای‌فای کلپ را بررسی کنید.');return{error:1}}};
+async function start(){let name=$('name').value.trim();if(!name)return alert('نام خود را بنویسید');let r=await post('/api/start',{table:n,name});if(r.id){id=r.id;localStorage.setItem(key,id);tick()}}
+async function order(){let items=menu.map((m,i)=>[i,Number($('q'+i).value)]).filter(a=>a[1]>0);if(!items.length)return alert('تعداد را بنویسید');let r=await post('/api/order',{id,items});if(!r.error){last='';tick()}}
+async function end(){await post('/api/end',{id});tick()}
+function reset(){localStorage.removeItem(key);id=null;last='';tick()}
+const st={pending:'منتظر تأیید',approved:'تأیید شد',rejected:'رد شد'};
+async function tick(){
+ let d={},m;try{if(id)d=await(await fetch('/api/me?id='+encodeURIComponent(id))).json();m=await(await fetch('/api/menu')).json()}catch(e){return}
+ let s=d.session,sig=JSON.stringify([d,m]);if(sig===last)return;last=sig;menu=m;
+ let h;
+ if(!s)h='<input id="name" placeholder="نام شما"><button class="main" onclick="start()">درخواست شروع بازی</button>';
+ else if(s.status==='pending')h='<p>درخواست شما فرستاده شد. منتظر تأیید مدیر باشید.</p>';
+ else if(s.status==='rejected')h='<p>درخواست رد شد.</p><button class="main" onclick="reset()">دوباره</button>';
+ else{
+  let os=d.orders.map(o=>`<div class="row"><span>${o.items.map(i=>esc(i.name)+' × '+i.qty).join('، ')}</span><small>${st[o.status]}</small></div>`).join('');
+  if(s.status==='closed'){let v=s.invoice||{};h=`<h3>فاکتور ${esc(s.name)}</h3>`+(v.lines||[]).map(l=>`<div class="row"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></div>`).join('')+'<button class="main" onclick="reset()">بازی جدید</button>'}
+  else h=`<p>${esc(s.name)}، بازی جریان دارد.</p><h3>کانتین</h3>`+menu.map((x,i)=>`<div class="row"><span>${esc(x.name)}<br><small>${x.price} افغانی</small></span><input id="q${i}" type="number" min="0" max="20" value="0"></div>`).join('')+`<button class="main" onclick="order()">فرستادن سفارش</button>${os}<button class="main" onclick="end()" ${s.endAsked?'disabled':''}>${s.endAsked?'منتظر مدیر برای ختم':'ختم بازی'}</button>`}
+ $('app').innerHTML=h}
+tick();setInterval(tick,4000);
+</script></html>
